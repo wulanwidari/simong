@@ -67,7 +67,6 @@
                     <i class="fas fa-right-to-bracket"></i> Masuk Aplikasi
                 </button>
 
-                <!-- Quick Demo Buttons -->
                 <div class="pt-3 border-t border-slate-100 text-center">
                     <p class="text-[11px] text-slate-400 font-medium mb-2">Akses PIN Terdaftar:</p>
                     <div class="grid grid-cols-2 gap-2">
@@ -82,7 +81,7 @@
             </form>
 
             <div class="bg-slate-50 p-3.5 text-[11px] text-slate-500 text-center border-t border-slate-100 flex items-center justify-center gap-1.5">
-                <i class="fas fa-shield-alt text-slate-400"></i> Terintegrasi Google Sheets Database
+                <i class="fas fa-shield-alt text-slate-400"></i> Wajib Terintegrasi Google Sheets Database
             </div>
         </div>
     </div>
@@ -166,8 +165,8 @@
                 <div class="flex items-center gap-2">
                     <h2 class="text-xl font-extrabold text-slate-800 tracking-tight" id="page-title">Dashboard Pemantauan</h2>
                     <span id="role-badge-top" class="px-2.5 py-0.5 text-[10px] font-extrabold bg-blue-100 text-blue-700 rounded-full uppercase tracking-wider">Kepala Sekolah</span>
-                    <span id="gas-status-badge" onclick="window.openDatabaseModal()" class="cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-slate-100 text-slate-600 rounded-full flex items-center gap-1 hover:bg-slate-200 transition-colors">
-                        <span class="w-2 h-2 rounded-full bg-slate-400" id="gas-status-dot"></span> <span id="gas-status-text">Mode Lokal</span>
+                    <span id="gas-status-badge" onclick="window.openDatabaseModal()" class="cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-rose-100 text-rose-700 rounded-full flex items-center gap-1 hover:bg-rose-200 transition-colors border border-rose-200">
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse" id="gas-status-dot"></span> <span id="gas-status-text">Belum Terhubung</span>
                     </span>
                 </div>
                 <p class="text-xs text-slate-500 font-medium mt-0.5" id="current-date">Memuat tanggal...</p>
@@ -209,7 +208,7 @@
                             </div>
                             <h3 class="text-lg font-bold text-white tracking-tight">Ringkasan Eksekutif Kehadiran Guru Hari Ini</h3>
                             <p class="text-xs text-slate-300 leading-relaxed max-w-3xl" id="ai-summary-text">
-                                Klik tombol di samping untuk menghasilkan analisis otomatis menggunakan AI berbasis data presensi kelas SMPN 3 Cilegon.
+                                Klik tombol di samping untuk menghasilkan analisis otomatis menggunakan AI berbasis data presensi kelas SMPN 3 Cilegon dari Google Sheets.
                             </p>
                         </div>
                         <button onclick="window.generateAISummary()" id="btn-generate-ai" class="whitespace-nowrap px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold rounded-xl text-xs shadow-lg transition-all flex items-center justify-center gap-2 self-start md:self-center">
@@ -356,7 +355,7 @@
                         </div>
                         <div>
                             <h3 class="font-extrabold text-lg">Form Laporan Kehadiran Kelas</h3>
-                            <p class="text-xs text-blue-200 mt-0.5">Isi kondisi riil kehadiran guru sesuai Jam Pelajaran (JP) yang sedang berlangsung.</p>
+                            <p class="text-xs text-blue-200 mt-0.5">Seluruh laporan ini akan otomatis masuk dan tersimpan pada Google Sheets Sekolah.</p>
                         </div>
                     </div>
                 </div>
@@ -470,7 +469,7 @@
                     </div>
 
                     <button type="submit" id="btn-submit-laporan" class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg shadow-blue-600/30 transition-all duration-200 flex justify-center items-center gap-2 text-sm">
-                        <i class="fas fa-paper-plane"></i> Kirim Laporan Kehadiran
+                        <i class="fas fa-paper-plane"></i> Kirim Laporan Kehadiran (Ke Database)
                     </button>
                 </form>
             </div>
@@ -482,7 +481,7 @@
                         <h3 class="font-extrabold text-base md:text-lg text-slate-800 flex items-center gap-2">
                             <i class="fas fa-clock-rotate-left text-blue-600"></i> Rekapitasi Riwayat Laporan Presensi
                         </h3>
-                        <p class="text-xs text-slate-400 font-medium">Daftar seluruh laporan kehadiran yang masuk ke sistem SIMON-G</p>
+                        <p class="text-xs text-slate-400 font-medium">Daftar seluruh laporan kehadiran tersinkronisasi dari sistem Google Sheets</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -568,10 +567,10 @@
             <div class="p-6 space-y-4 text-xs">
                 <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl text-emerald-900 text-xs leading-relaxed space-y-1">
                     <p class="font-bold flex items-center gap-1.5">
-                        <i class="fas fa-circle-info text-emerald-600"></i> Mengapa Menghubungkan Google Sheets?
+                        <i class="fas fa-circle-info text-emerald-600"></i> Status: Wajib Terhubung
                     </p>
                     <p class="text-[11px] text-emerald-800">
-                        Dengan menempelkan Web App URL dari Google Apps Script, seluruh laporan dari siswa dan piket akan tersimpan permanen di spreadsheet sekolah Anda secara real-time.
+                        Aplikasi tidak menyimpan data secara lokal. Anda <b>wajib</b> menempelkan URL Web App dari Google Apps Script agar aplikasi dapat menyimpan laporan ke Spreadsheet sekolah.
                     </p>
                 </div>
 
@@ -583,8 +582,8 @@
                 </div>
 
                 <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
-                    <button type="button" onclick="window.clearGasUrl()" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
-                        Reset / Gunakan Offline Mode
+                    <button type="button" onclick="window.clearGasUrl()" class="px-3 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50 rounded-lg transition-colors border border-transparent hover:border-rose-200">
+                        <i class="fas fa-rotate-left mr-1"></i> Reset Default URL
                     </button>
                     <div class="flex gap-2">
                         <button type="button" onclick="window.closeDatabaseModal()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-300 transition-colors">
@@ -668,7 +667,7 @@
             currentRole: 'kepsek',
             selectedDate: new Date().toISOString().split('T')[0],
             selectedJP: 1,
-            gasUrl: localStorage.getItem('simon_gas_url') || '',
+            gasUrl: localStorage.getItem('simon_gas_url') || 'https://script.google.com/macros/s/AKfycbzDGfJZzdacolAMd4vcrQSepUawfXIhUFsXtaZ3w-clB9fjmn84lyE1UCBhXPfm_smu/exec',
 
             // Master Classes (30 Rombel)
             classes: [
@@ -681,7 +680,7 @@
             subjects: [
                 'Matematika', 'Bahasa Indonesia', 'Bahasa Inggris', 'IPA', 'IPS', 
                 'Pendidikan Agama Islam', 'PJOK', 'Seni Budaya', 'Pancasila/PKn', 
-                'Prakarya', 'Bahasa Sunda', 'Informatika', 'Bimbingan Konseling (BK)'
+                'Prakarya', 'Nalek/Bahasa Jawa', 'Informatika', 'Bimbingan Konseling (BK)'
             ],
 
             // Master Jam Pelajaran
@@ -732,7 +731,7 @@
                 { id: 'G30', name: 'Nia Kurniati, S.Pd.', subject: 'Matematika', nip: '198806082014022005' },
                 { id: 'G31', name: 'Siti Masitoh, S.Kom.', subject: 'Informatika', nip: '199201102019032014' },
                 { id: 'G32', name: 'Maryam, S.Pd.I.', subject: 'Pendidikan Agama Islam', nip: '198303122009012006' },
-                { id: 'G33', name: 'Letha Maharani, S.Pd.', subject: 'Bahasa Sunda', nip: '199304182020122015' },
+                { id: 'G33', name: 'Letha Maharani, S.Pd.', subject: 'Nalek/Bahasa Jawa', nip: '199304182020122015' },
                 { id: 'G34', name: 'Olivia Novitasari, S.Pd.', subject: 'Bahasa Inggris', nip: '199408222022032009' },
                 { id: 'G35', name: 'Dian Putri Yulianti, S.Pd.', subject: 'IPA', nip: '199207072019032011' },
                 { id: 'G36', name: 'Habibudin, S.Pd.', subject: 'Pancasila/PKn', nip: '198405162010011011' },
@@ -741,7 +740,7 @@
                 { id: 'G39', name: 'Resa Arinda Putri, S.Pd.', subject: 'Bahasa Indonesia', nip: '199603152023022008' },
                 { id: 'G40', name: 'Nidiya Putri M., S.Pd.', subject: 'IPS', nip: '199401202020122018' },
                 { id: 'G41', name: 'Maria Ulfa, S.Pd.', subject: 'Prakarya', nip: '198909052015032006' },
-                { id: 'G42', name: 'Riska, S.Pd.', subject: 'Bahasa Sunda', nip: '199311102020122012' },
+                { id: 'G42', name: 'Riska, S.Pd.', subject: 'Nalek/Bahasa Jawa', nip: '199311102020122012' },
                 { id: 'G43', name: 'Fachruroji, S.Pd.', subject: 'PJOK', nip: '198802282014021004' },
                 { id: 'G44', name: 'Nur Amira Hasanah, S.Psi.', subject: 'Bimbingan Konseling (BK)', nip: '199505142022032007' },
                 { id: 'G45', name: 'Nunuk Purwati, S.Pd.', subject: 'Bahasa Indonesia', nip: '197608192005012007' },
@@ -753,20 +752,9 @@
                 { id: 'G51', name: 'Ifa Surifat, M.Pd.', subject: 'IPS', nip: '197709302006042008' },
                 { id: 'G52', name: 'Hj. Rosada, S.Pd.', subject: 'Seni Budaya', nip: '197211151998032002' }
             ],
-
+            // Array ini HANYA digunakan untuk cache view setelah fetch dari Google Sheets
             attendanceRecords: []
         };
-
-        // Seed Sample Local Data
-        function seedInitialData() {
-            const today = new Date().toISOString().split('T')[0];
-            const records = [
-                { id: 'REC-1', date: today, jpStart: 1, jpEnd: 2, class: '7A', mapel: 'Bahasa Indonesia', guru: 'Hj. Naziah Tamaen, M.Pd.', status: 'Hadir', pelapor: 'Ahmad (Ketua Kelas 7A)', jenisPelapor: 'siswa', keterangan: 'Hadir tepat waktu', timestamp: '07:05' },
-                { id: 'REC-2', date: today, jpStart: 1, jpEnd: 2, class: '7D', mapel: 'IPA', guru: 'Titin Erna Agustin, S.Pd.', status: 'Kosong', pelapor: 'Rian (Siswa 7D)', jenisPelapor: 'siswa', keterangan: 'Guru belum masuk kelas setelah 20 menit', timestamp: '07:20' },
-                { id: 'REC-3', date: today, jpStart: 1, jpEnd: 2, class: '8C', mapel: 'Informatika', guru: 'Mohamad Fikri, S.Kom.', status: 'Sakit', pelapor: 'Muhamad Arion, S.Pd. (Piket)', jenisPelapor: 'piket', keterangan: 'Sakit flu dengan surat dokter', timestamp: '07:10' }
-            ];
-            window.SIMON_APP.attendanceRecords = records;
-        }
 
         window.openDatabaseModal = function() {
             document.getElementById('input-gas-url').value = window.SIMON_APP.gasUrl;
@@ -790,20 +778,26 @@
             updateGasStatusUI();
             
             if (url) {
-                showToast('Tersimpan', 'Menghubungkan ke Google Sheets...');
+                showToast('Terhubung', 'Mencoba sinkronisasi ke Google Sheets...');
                 window.refreshData();
             } else {
-                showToast('Mode Lokal', 'Aplikasi berjalan dalam mode lokal.');
+                showToast('Koneksi Terputus', 'URL Database dihapus. Sistem tidak dapat beroperasi.', 'error');
+                window.SIMON_APP.attendanceRecords = [];
+                window.renderDashboard();
+                window.renderHistoryTable();
             }
         };
 
         window.clearGasUrl = function() {
-            window.SIMON_APP.gasUrl = '';
+            const defaultUrl = 'https://script.google.com/macros/s/AKfycbzDGfJZzdacolAMd4vcrQSepUawfXIhUFsXtaZ3w-clB9fjmn84lyE1UCBhXPfm_smu/exec';
+            window.SIMON_APP.gasUrl = defaultUrl;
             localStorage.removeItem('simon_gas_url');
-            document.getElementById('input-gas-url').value = '';
+            document.getElementById('input-gas-url').value = defaultUrl;
             window.closeDatabaseModal();
             updateGasStatusUI();
-            showToast('Offline Mode', 'Kembali ke mode penyimpanan lokal');
+            
+            showToast('URL Direset', 'Database dikembalikan ke konfigurasi bawaan sekolah.');
+            window.refreshData();
         };
 
         function updateGasStatusUI() {
@@ -812,13 +806,13 @@
             const txt = document.getElementById('gas-status-text');
 
             if (window.SIMON_APP.gasUrl) {
-                badge.className = 'cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 rounded-full flex items-center gap-1 hover:bg-emerald-200 transition-colors';
+                badge.className = 'cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 rounded-full flex items-center gap-1 hover:bg-emerald-200 transition-colors border border-emerald-200';
                 dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
                 txt.textContent = 'Terhubung Sheets';
             } else {
-                badge.className = 'cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-slate-100 text-slate-600 rounded-full flex items-center gap-1 hover:bg-slate-200 transition-colors';
-                dot.className = 'w-2 h-2 rounded-full bg-slate-400';
-                txt.textContent = 'Mode Lokal';
+                badge.className = 'cursor-pointer px-2.5 py-0.5 text-[10px] font-extrabold bg-rose-100 text-rose-700 rounded-full flex items-center gap-1 hover:bg-rose-200 transition-colors border border-rose-200';
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
+                txt.textContent = 'Belum Terhubung';
             }
         }
 
@@ -826,19 +820,29 @@
             const syncIcon = document.getElementById('sync-icon');
             if (syncIcon) syncIcon.classList.add('fa-spin');
 
-            if (window.SIMON_APP.gasUrl) {
-                try {
-                    const resp = await fetch(`${window.SIMON_APP.gasUrl}?action=getRecords`);
-                    const json = await resp.json();
-                    
-                    if (json.status === 'success' && Array.isArray(json.data)) {
-                        window.SIMON_APP.attendanceRecords = json.data;
-                        showToast('Berhasil Synchronize', 'Data presensi diperbarui dari Google Sheets');
-                    }
-                } catch (err) {
-                    console.error("Gagal mengambil data dari Google Sheets:", err);
-                    showToast('Sync Gagal', 'Menggunakan data lokal.', 'error');
+            if (!window.SIMON_APP.gasUrl) {
+                window.SIMON_APP.attendanceRecords = [];
+                window.renderDashboard();
+                window.renderHistoryTable();
+                
+                showToast('Database Kosong', 'Aplikasi memerlukan koneksi Google Sheets. Silakan atur URL Database.', 'error');
+                if (syncIcon) setTimeout(() => syncIcon.classList.remove('fa-spin'), 500);
+                return;
+            }
+
+            try {
+                const resp = await fetch(`${window.SIMON_APP.gasUrl}?action=getRecords`);
+                const json = await resp.json();
+                
+                if (json.status === 'success' && Array.isArray(json.data)) {
+                    window.SIMON_APP.attendanceRecords = json.data;
+                    showToast('Sukses Sinkronisasi', 'Data presensi berhasil diambil dari Google Sheets');
+                } else {
+                    throw new Error('Respon GAS tidak valid');
                 }
+            } catch (err) {
+                console.error("Gagal mengambil data dari Google Sheets:", err);
+                showToast('Sync Gagal', 'Gagal memuat data dari Spreadsheet. Periksa koneksi atau URL GAS.', 'error');
             }
             
             window.renderDashboard();
@@ -850,6 +854,12 @@
         window.submitForm = async function(event) {
             event.preventDefault();
             
+            if (!window.SIMON_APP.gasUrl) {
+                showToast('Koneksi Gagal', 'Aplikasi belum terhubung ke Google Sheets! Mohon Setup URL Database.', 'error');
+                window.openDatabaseModal();
+                return;
+            }
+
             const btnSubmit = document.getElementById('btn-submit-laporan');
             const jenisPelapor = document.querySelector('input[name="jenis_pelapor"]:checked').value;
             const pelaporNama = jenisPelapor === 'siswa' 
@@ -885,40 +895,42 @@
             };
 
             btnSubmit.disabled = true;
-            btnSubmit.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyimpan...`;
+            btnSubmit.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyimpan ke Database...`;
 
-            // Simpan ke local array
-            window.SIMON_APP.attendanceRecords.unshift(newRecord);
+            try {
+                // Post data to Google Apps Script
+                const response = await fetch(window.SIMON_APP.gasUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'addRecord', data: newRecord })
+                });
 
-            // Jika ada Web App URL, kirim POST ke Google Apps Script
-            if (window.SIMON_APP.gasUrl) {
-                try {
-                    await fetch(window.SIMON_APP.gasUrl, {
-                        method: 'POST',
-                        mode: 'cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'addRecord', data: newRecord })
-                    });
-                    showToast('Tersimpan di Sheet', `Laporan ${cls} berhasil dikirim ke Google Sheets!`);
-                } catch (err) {
-                    console.error("Gagal mengirim ke Google Sheets:", err);
-                    showToast('Simpan Lokal', 'Koneksi Sheets bermasalah, disimpan di perangkat.', 'error');
+                const jsonResult = await response.json();
+
+                if(jsonResult.status === 'success') {
+                    showToast('Berhasil Disimpan', `Laporan kelas ${cls} berhasil terekam di Google Sheets!`);
+                    
+                    // Update tampilan UI (cache temporary)
+                    window.SIMON_APP.attendanceRecords.unshift(newRecord);
+                    
+                    document.getElementById('form-laporan').reset();
+                    window.togglePelapor();
+                    window.renderDashboard();
+                    window.renderHistoryTable();
+                    window.switchTab('dashboard');
+                } else {
+                    throw new Error('Google Sheets return error');
                 }
-            } else {
-                showToast('Laporan Terkirim', `Laporan untuk Kelas ${cls} berhasil disimpan secara lokal!`);
+            } catch (err) {
+                console.error("Gagal mengirim ke Google Sheets:", err);
+                showToast('Koneksi Gagal', 'Laporan Gagal disimpan. Pastikan Anda terhubung ke internet dan URL valid.', 'error');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim Laporan Kehadiran (Ke Database)`;
             }
-
-            btnSubmit.disabled = false;
-            btnSubmit.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim Laporan Kehadiran`;
-
-            document.getElementById('form-laporan').reset();
-            window.togglePelapor();
-            window.renderDashboard();
-            window.renderHistoryTable();
-            window.switchTab('dashboard');
         };
 
-        // Pemeriksaan PIN Akses Login
         window.checkAccess = function(event) {
             if (event) event.preventDefault();
             const pin = document.getElementById('input-pin').value;
@@ -933,12 +945,16 @@
                 document.getElementById('login-screen').classList.add('hidden');
                 updateRoleUI();
                 showToast('Login Berhasil', 'Masuk sebagai Kepala Sekolah');
+                
+                if (!window.SIMON_APP.gasUrl) window.openDatabaseModal();
             } else if (validSiswaPINs.includes(pin)) {
                 window.SIMON_APP.currentRole = 'siswa';
                 document.getElementById('login-screen').classList.add('hidden');
                 updateRoleUI();
                 switchTab('input');
                 showToast('Login Berhasil', 'Masuk sebagai Siswa Pelapor / Piket');
+                
+                if (!window.SIMON_APP.gasUrl) window.openDatabaseModal();
             } else {
                 const err = document.getElementById('login-error');
                 err.classList.remove('hidden');
@@ -1177,7 +1193,7 @@
             tbody.innerHTML = '';
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400 italic font-medium">Belum ada riwayat laporan yang cocok.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400 italic font-medium">Belum ada riwayat laporan yang cocok atau tidak terhubung ke Database.</td></tr>`;
                 return;
             }
 
@@ -1206,6 +1222,11 @@
         };
 
         window.exportToCSV = function() {
+            if(window.SIMON_APP.attendanceRecords.length === 0) {
+                showToast('Gagal Ekspor', 'Data kosong atau belum terhubung ke Google Sheets', 'error');
+                return;
+            }
+
             let csv = 'Tanggal,Jam,Kelas,JP_Mulai,JP_Selesai,Mata_Pelajaran,Nama_Guru,Status,Pelapor,Keterangan\n';
             window.SIMON_APP.attendanceRecords.forEach(r => {
                 csv += `"${r.date}","${r.timestamp}","${r.class}",${r.jpStart},${r.jpEnd},"${r.mapel}","${r.guru}","${r.status}","${r.pelapor}","${r.keterangan || ''}"\n`;
@@ -1246,12 +1267,17 @@
         }
 
         window.generateAISummary = async function() {
+            if(!window.SIMON_APP.gasUrl) {
+                showToast('Koneksi Diperlukan', 'Harap hubungkan Google Sheets terlebih dahulu!', 'error');
+                return;
+            }
+
             const btn = document.getElementById('btn-generate-ai');
             const summaryText = document.getElementById('ai-summary-text');
 
             btn.disabled = true;
             btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menganalisis...`;
-            summaryText.textContent = "Sedang menyusun analisis presensi harian...";
+            summaryText.textContent = "Sedang menyusun analisis presensi harian dari server...";
 
             try {
                 const totalClasses = 30;
@@ -1269,8 +1295,12 @@ Summarize today's teacher attendance monitoring system (SIMON-G) metrics:
 
 Provide a concise 2-sentence executive summary with a constructive recommendation in Indonesian. Keep it professional, encouraging, and clear.`;
 
+                // Catatan: Anda perlu mengisi API Key yang valid jika ingin menggunakan ini 
+                // Karena ini lingkungan kolaborasi, kami gunakan pesan fallback
                 const apiKey = ""; 
                 const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                if(!apiKey) throw new Error("No API Key Provided");
 
                 const response = await fetch(apiUrl, {
                     method: 'POST',
@@ -1290,8 +1320,16 @@ Provide a concise 2-sentence executive summary with a constructive recommendatio
                     throw new Error('Invalid response structure');
                 }
             } catch (err) {
-                summaryText.textContent = `Ringkasan Otomatis: Terdaftar ${window.SIMON_APP.attendanceRecords.filter(r => r.status === 'Hadir').length} guru hadir dan ${window.SIMON_APP.attendanceRecords.filter(r => r.status === 'Kosong').length} kelas kosong dari total 30 rombel hari ini. Tim piket disarankan segera mengisi kelas kosong.`;
-                showToast('Info', 'Menggunakan ringkasan statistik lokal.');
+                // Fallback Text if API doesn't work (No API KEY provided)
+                const hadirCount = window.SIMON_APP.attendanceRecords.filter(r => r.status === 'Hadir').length;
+                const kosongCount = window.SIMON_APP.attendanceRecords.filter(r => r.status === 'Kosong').length;
+                
+                if (window.SIMON_APP.attendanceRecords.length === 0) {
+                    summaryText.textContent = "Belum ada laporan yang masuk untuk hari ini. Silakan arahkan piket atau ketua kelas untuk mengisi presensi.";
+                } else {
+                    summaryText.textContent = `Ringkasan Otomatis: Terdaftar ${hadirCount} guru hadir dan ${kosongCount} kelas kosong dari total 30 rombel hari ini berdasarkan database Google Sheets. Tim piket disarankan segera memantau kelas kosong.`;
+                }
+                showToast('Info', 'Menggunakan ringkasan statistik offline AI.');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i class="fas fa-wand-magic-sparkles"></i> Analisis AI Sekarang`;
@@ -1322,7 +1360,7 @@ Provide a concise 2-sentence executive summary with a constructive recommendatio
             } else {
                 statusBadge.textContent = 'Belum Lapor';
                 statusBadge.className = 'px-2.5 py-0.5 rounded-full font-extrabold text-[11px] bg-slate-100 text-slate-600';
-                mapelEl.textContent = 'Belum Ada Data';
+                mapelEl.textContent = 'Belum Ada Data di Database';
                 teacherEl.textContent = 'Belum Ada Data';
                 reporterEl.textContent = 'Belum Dilaporkan';
                 notesEl.textContent = '"Belum ada siswa atau guru piket yang memasukkan laporan untuk jam ini."';
@@ -1364,7 +1402,6 @@ Provide a concise 2-sentence executive summary with a constructive recommendatio
         };
 
         window.onload = function() {
-            seedInitialData();
             updateGasStatusUI();
 
             const dateInput = document.getElementById('filter-tanggal');
@@ -1415,7 +1452,7 @@ Provide a concise 2-sentence executive summary with a constructive recommendatio
             window.SIMON_APP.teachers.forEach(g => {
                 const opt1 = document.createElement('option');
                 opt1.value = g.name;
-                opt1.textContent = g.name; // Hanya menampilkan nama guru
+                opt1.textContent = g.name; 
                 guruSelect.appendChild(opt1);
 
                 const opt2 = document.createElement('option');
